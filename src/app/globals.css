@@ -970,3 +970,8 @@ td.strong { color: var(--ink); font-weight: 650; }
   .kpi-card { border-radius: 16px 16px 16px 6px; }
   .panel:is(.span-4, .span-5, .span-6, .span-7, .span-8, .span-12) { border-radius: 16px; }
 }
+
+/* Branch list (span-4) now sits before the map (span-8): keep that pair 4 + 8 on
+   mid-size screens and stack it on small ones, like the 8 + 4 rows. */
+@media (max-width: 1180px) { .bento > .span-4:has(+ .span-8) { grid-column: span 4; } }
+@media (max-width: 900px) { .bento > .span-4:has(+ .span-8) { grid-column: span 12; } }
