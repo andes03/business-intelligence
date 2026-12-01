@@ -927,10 +927,10 @@ td.strong { color: var(--ink); font-weight: 650; }
   border-radius: 0 0 3px 3px; background: var(--kpi-tone, var(--accent)); pointer-events: none;
 }
 
-/* Hero: the one large statement card — rounder, with a mint top edge */
+/* Hero: the one large statement card — rounder corners */
 .hero[data-bento] {
   border-radius: 22px;
-  box-shadow: var(--shadow-card), inset 0 0 0 1px var(--mb-edge), inset 0 2px 0 var(--accent);
+  box-shadow: var(--shadow-card), inset 0 0 0 1px var(--mb-edge), inset 0 1px 0 var(--mb-highlight);
 }
 
 /* Small panels (a third of a row): a separated header band with a coloured dot */
