@@ -741,8 +741,9 @@ td.strong { color: var(--ink); font-weight: 650; }
 :root[data-theme="light"] .skeleton::after { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .7), transparent); }
 /* skeleton cards share the bento card shell (no pointer effects) and mirror the real layout */
 .kpi-grid .kpi-card:not([data-bento]), .bento .panel:not([data-bento]), .bento .hero:not([data-bento]) {
-  border-radius: var(--r-card); background: var(--surface); box-shadow: var(--shadow-card), inset 0 0 0 1px var(--mb-edge), inset 0 1px 0 var(--mb-highlight);
+  background: var(--surface); box-shadow: var(--shadow-card), inset 0 0 0 1px var(--mb-edge), inset 0 1px 0 var(--mb-highlight);
 }
+.bento .hero:not([data-bento]) { border-radius: 22px; }
 .section-head .skeleton, .row-head .skeleton { flex: 0 0 auto; }
 .skeleton-gauge { width: 150px; height: 75px; margin: 4px auto 0; border-radius: 150px 150px 0 0; }
 .skeleton-map { display: block; width: 100%; aspect-ratio: 2.68; border-radius: 10px; }

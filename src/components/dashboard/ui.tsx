@@ -242,9 +242,14 @@ export function ViewSkeleton() {
             <RowHeadSkeleton />
             <div className="bento">
               <div className="hero span-8">
-                <Bar w={150} h={10} />
-                <Bar w="32%" h={32} style={{ marginTop: 8 }} />
-                <Bar w={190} h={10} style={{ marginTop: 10 }} />
+                <div className="hero-top">
+                  <div style={{ flex: 1 }}>
+                    <Bar w={150} h={10} />
+                    <Bar w="32%" h={32} style={{ marginTop: 8 }} />
+                    <Bar w={190} h={10} style={{ marginTop: 10 }} />
+                  </div>
+                  <Bar w={170} h={30} r={99} />
+                </div>
                 <div className="chart-skeleton" style={{ height: 180, marginTop: 12 }}>
                   {SKELETON_BARS.map((bar, index) => <span key={index} style={{ height: `${bar}%` }} />)}
                 </div>
@@ -270,8 +275,8 @@ export function ViewSkeleton() {
           <div className="kpi-grid" style={{ "--cols": 4 } as CSSProperties}>
             {[0, 1, 2, 3].map((index) => (
               <div className="kpi-card" key={index}>
-                <div className="kpi-top"><Bar w={16} h={16} r={4} /><Bar w="48%" h={10} /></div>
-                <Bar w="58%" h={22} style={{ marginTop: 10 }} />
+                <div className="kpi-top"><Bar w={30} h={30} r={9} /><Bar w="48%" h={10} /></div>
+                <Bar w="58%" h={22} style={{ marginTop: 12 }} />
                 <Bar w="76%" h={9} style={{ marginTop: 10 }} />
               </div>
             ))}
@@ -280,10 +285,6 @@ export function ViewSkeleton() {
           <div className="row">
             <RowHeadSkeleton title={130} />
             <div className="bento">
-              <div className="panel span-8">
-                <PanelHeadSkeleton title={110} />
-                <div className="panel-body"><span className="skeleton skeleton-map" /></div>
-              </div>
               <div className="panel span-4">
                 <PanelHeadSkeleton title={120} />
                 <div className="panel-body skeleton-list">
@@ -294,6 +295,10 @@ export function ViewSkeleton() {
                     </div>
                   ))}
                 </div>
+              </div>
+              <div className="panel span-8">
+                <PanelHeadSkeleton title={110} />
+                <div className="panel-body"><span className="skeleton skeleton-map" /></div>
               </div>
             </div>
           </div>
