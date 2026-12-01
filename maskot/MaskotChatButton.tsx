@@ -1048,8 +1048,8 @@ export default function MaskotChatButton({
       }
       if (perluPutar && adaTujuan) {
         perluPutar = false;
-        const rencana = rencanaPutar(el, basis, tujuan);
-        if (rencana) putaran = { mulai: now, tahan: { ...basis }, ...rencana };
+        // Tanpa putaran: maskot cukup terbang meluncur halus ke penjelasan berikutnya.
+        putaran = null;
       }
       // Berputar dulu di tempat berangkat; luncuran ke penjelasan berikutnya baru
       // dimulai menjelang putaran selesai, jadi maskot tiba lurus tanpa berputar.
