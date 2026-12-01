@@ -1,0 +1,231 @@
+/* Tombol chat berbentuk maskot Govtech BNI. Area klik mengikuti badan maskot;
+   kanvas sengaja lebih lebar agar lambaian tangan dan lompatan tidak terpotong. */
+.button {
+  position: fixed;
+  left: 16px;
+  bottom: 8px;
+  z-index: 75;
+  width: 92px;
+  height: 128px;
+  padding: 0;
+  border: 0;
+  border-radius: 28px;
+  background: none;
+  cursor: grab;
+  touch-action: none; /* geser dengan sentuhan */
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.button:hover { transform: translateY(-2px); }
+.button:active { transform: scale(0.96); }
+.button[data-geser] {
+  cursor: grabbing;
+  transform: scale(1.05);
+}
+.button:focus-visible {
+  outline: 3px solid rgba(52, 211, 153, 0.55);
+  outline-offset: 2px;
+}
+
+.stage {
+  position: absolute;
+  left: 50%;
+  bottom: -40px;
+  width: 220px;
+  height: 220px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.poster,
+.canvas {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+.canvas { inset: 0; width: 100%; height: 100%; }
+/* Poster dibuat pada bidang 160px; kanvas 220px menyisakan ruang terbang dan api. */
+.poster { inset: 13.636%; width: 72.728%; height: 72.728%; }
+.canvas { opacity: 0; }
+.button[data-maskot="3d"] .canvas { opacity: 1; }
+.button[data-maskot="3d"] .poster { opacity: 0; }
+
+/* Balon sapaan: panel kaca navy dengan tepi cahaya cyan, senada header chat. */
+.bubble {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 15px 9px 13px;
+  overflow: hidden;
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  border-radius: 14px 14px 14px 4px;
+  background: rgba(20, 22, 21, 0.96);
+  color: #f4f4f5;
+  line-height: 1.25;
+  text-align: left;
+  white-space: nowrap;
+  box-shadow:
+    0 14px 30px -12px rgba(0, 0, 0, 0.6),
+    0 0 18px -8px rgba(52, 211, 153, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transform: translate(-8px, 6px) scale(0.92);
+  transform-origin: 0 100%;
+  pointer-events: none;
+  transition: opacity 0.16s, transform 0.28s cubic-bezier(0.2, 1.35, 0.4, 1);
+}
+/* Garis cahaya di tepi atas */
+.bubble::before {
+  content: "";
+  position: absolute;
+  inset: 0 14px auto;
+  height: 1px;
+  background: rgba(52, 211, 153, 0.7);
+}
+/* Kilau yang menyapu sekali saat balon muncul */
+.bubble::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transform: skewX(-18deg);
+  opacity: 0;
+}
+.button:hover .bubble,
+.button:focus-visible .bubble {
+  opacity: 1;
+  transform: none;
+}
+.button:hover .bubble::after,
+.button:focus-visible .bubble::after {
+  animation: kilau 1.1s ease-out 0.18s;
+}
+@keyframes kilau {
+  from { left: -60%; opacity: 1; }
+  to { left: 130%; opacity: 1; }
+}
+.button[data-balon="kiri"] .bubble {
+  right: calc(100% + 10px);
+  left: auto;
+  border-radius: 14px 14px 4px 14px;
+  transform-origin: 100% 100%;
+}
+.button[data-geser] .bubble { opacity: 0; }
+.title {
+  position: relative;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #f4f4f5;
+}
+.sub {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  color: #a1a1aa;
+}
+/* Penanda daring yang berdenyut */
+.sub::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #34d399;
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6);
+  animation: daring 1.8s ease-out infinite;
+}
+@keyframes daring {
+  from { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6); }
+  to { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
+}
+
+/* Terbang atau berada di header chat: di atas panel (z 76), tidak menangkap klik. */
+.button[data-mode="terbang"],
+.button[data-mode="sandar"],
+.button[data-mode="pandu"] {
+  z-index: 77;
+  pointer-events: none;
+  transition: none;
+  will-change: transform;
+}
+/* Menunggu model 3D siap sebelum terbang masuk pertama kali. */
+.button[data-masuk="tunggu"] {
+  opacity: 0;
+  pointer-events: none;
+}
+/* Mendampingi panduan: di atas overlay dan kotak driver.js (z 1000000000). */
+.button[data-mode="pandu"] { z-index: 1000000001; }
+.button[data-mode="terbang"] .bubble,
+.button[data-mode="sandar"] .bubble,
+.button[data-mode="pandu"] .bubble { opacity: 0; }
+
+/* Lapisan jejak asap selebar layar: di atas panel chat (76), sama tinggi dengan
+   maskot yang sedang terbang (77) tetapi lebih dulu di DOM, jadi asap tetap
+   terlihat di depan panel dan tetap di belakang maskot. */
+.asap {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 77;
+  pointer-events: none;
+}
+/* Selama panduan: di atas lapisan gelap driver.js, di bawah kotak penjelasan dan maskot. */
+.asap[data-mode="pandu"] { z-index: 1000000000; }
+
+/* Penanda tempat asal untuk langkah panduan "Asisten QA AI". */
+.jangkar {
+  position: fixed;
+  left: 16px;
+  bottom: 8px;
+  width: 92px;
+  height: 128px;
+  pointer-events: none;
+}
+
+/* Tempat maskot di header panel chat. */
+.slot {
+  position: relative;
+  flex: 0 0 82px;
+  height: 106px;
+}
+/* Cincin hologram di bawah kaki, seperti panggung di maskot_bni.html. */
+.slot::before,
+.slot::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -3px;
+  width: 96px;
+  height: 22px;
+  border: 1.5px solid rgba(52, 211, 153, 0.85);
+  border-radius: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.5), inset 0 0 10px rgba(52, 211, 153, 0.3);
+}
+.slot::after { animation: cincin 2.6s ease-out infinite; }
+@keyframes cincin {
+  from { opacity: 0.9; transform: translateX(-50%) scale(0.55); }
+  to { opacity: 0; transform: translateX(-50%) scale(1.2); }
+}
+
+@media (max-width: 640px) {
+  .button,
+  .jangkar { left: 8px; width: 72px; height: 100px; }
+  .stage { bottom: -34px; width: 173px; height: 173px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .bubble { transition: none; }
+  .bubble::after,
+  .sub::before,
+  .slot::after { animation: none; }
+}

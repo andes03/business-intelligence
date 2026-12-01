@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Mascot copied in from another project; kept as-is so it can be updated from its source.
+    "maskot/**",
   ]),
 ]);
 
