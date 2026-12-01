@@ -85,13 +85,7 @@ export function OverviewView({ data, tickFormat, goTo }: ViewProps) {
       ]} />
 
       <Row view="overview" section="regions" aside={`${data.regions.length} provinces · ${data.branchPerformance.length} branches`}>
-        <Panel span={8} className="map-panel" title="Regional reach" subtitle="Customer provinces and branch locations"
-          action={<TabGroup label="Choose map metric" active={metric} onChange={(value) => setMetric(value as MapMetric)}
-            tabs={(Object.keys(METRIC_LABEL) as MapMetric[]).map((id) => ({ id, label: METRIC_LABEL[id] }))} />}>
-          <IndonesiaMap regions={data.regions} branches={data.branchPerformance} metric={metric} highlight={highlight} onHighlight={setHighlight} />
-        </Panel>
-
-        <Panel span={4} className="branch-performance-panel" title="Branch performance" subtitle="Numbers match the map markers">
+        <Panel span={6} className="branch-performance-panel" title="Branch performance" subtitle="Numbers match the map markers">
           <ol className="branch-list" aria-label="Performance of each branch" tabIndex={0}>
             {data.branchPerformance.map((branch, index) => {
               const attainment = ratio(branch.revenue, branch.target);
@@ -108,6 +102,12 @@ export function OverviewView({ data, tickFormat, goTo }: ViewProps) {
               );
             })}
           </ol>
+        </Panel>
+
+        <Panel span={6} className="map-panel" title="Regional reach" subtitle="Customer provinces and branch locations"
+          action={<TabGroup label="Choose map metric" active={metric} onChange={(value) => setMetric(value as MapMetric)}
+            tabs={(Object.keys(METRIC_LABEL) as MapMetric[]).map((id) => ({ id, label: METRIC_LABEL[id] }))} />}>
+          <IndonesiaMap regions={data.regions} branches={data.branchPerformance} metric={metric} highlight={highlight} onHighlight={setHighlight} />
         </Panel>
       </Row>
 

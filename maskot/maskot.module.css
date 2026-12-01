@@ -2,7 +2,7 @@
    kanvas sengaja lebih lebar agar lambaian tangan dan lompatan tidak terpotong. */
 .button {
   position: fixed;
-  left: 16px;
+  left: calc(100% - 108px); /* bawaan: kanan bawah (lebar 92px + 16px tepi) */
   bottom: 8px;
   z-index: 75;
   width: 92px;
@@ -184,7 +184,7 @@
 /* Penanda tempat asal untuk langkah panduan "Asisten QA AI". */
 .jangkar {
   position: fixed;
-  left: 16px;
+  left: calc(100% - 108px); /* bawaan: kanan bawah (lebar 92px + 16px tepi) */
   bottom: 8px;
   width: 92px;
   height: 128px;
@@ -219,7 +219,7 @@
 
 @media (max-width: 640px) {
   .button,
-  .jangkar { left: 8px; width: 72px; height: 100px; }
+  .jangkar { left: calc(100% - 80px); width: 72px; height: 100px; }
   .stage { bottom: -34px; width: 173px; height: 173px; }
 }
 @media (prefers-reduced-motion: reduce) {

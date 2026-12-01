@@ -730,7 +730,8 @@ export default function MaskotChatButton({
   const pandu = useSyncExternalStore(panduan.langganan, panduan.baca);
   const [tiba, setTiba] = useState(false);
   const [sisi, setSisi] = useState<Sisi>("lain");
-  const [posisi, setPosisi] = useState<Posisi | null>(bacaPosisi);
+  // Setiap halaman dibuka, maskot mulai dari tempat bawaannya di kanan bawah.
+  const [posisi, setPosisi] = useState<Posisi | null>(null);
   const [geser, setGeser] = useState(false);
   const seret = useRef<{
     id: number;
@@ -1492,7 +1493,7 @@ export default function MaskotChatButton({
   };
 
   const diKanan =
-    posisi !== null &&
+    posisi === null ||
     posisi.left + (buttonRef.current?.offsetWidth || 92) / 2 > document.documentElement.clientWidth / 2;
 
   return (
