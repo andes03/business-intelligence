@@ -28,6 +28,9 @@ async function loadImages(urls){
 export async function createMaskot(gl,assetUrls){
 const IMG=await loadImages(assetUrls);
 const still=false;
+// Perangkat sentuh (iPhone dll.) membatasi memori tab dengan ketat; bila terlampaui,
+// Safari menutup lalu me-reload halaman. Di sana tekstur, resolusi dan bayangan diperkecil.
+const HEMAT=matchMedia("(pointer: coarse)").matches||(navigator.deviceMemory||8)<=4;
 const renderer=new THREE.WebGLRenderer({canvas:gl,antialias:true,alpha:true});
 
 renderer.setClearColor(0,0);
@@ -35,7 +38,7 @@ renderer.toneMapping=THREE.NeutralToneMapping;
 renderer.toneMappingExposure=1.0;
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFShadowMap;
-const maxAniso=renderer.capabilities.getMaxAnisotropy();
+const maxAniso=Math.min(HEMAT?4:16,renderer.capabilities.getMaxAnisotropy());
 
 const scene=new THREE.Scene();
 const pm=new THREE.PMREMGenerator(renderer);
@@ -71,7 +74,7 @@ const camera=new THREE.PerspectiveCamera(24,1,.1,60);
 const hemi=new THREE.HemisphereLight(0xffffff,0xffc9ae,.3);scene.add(hemi);
 const key=new THREE.DirectionalLight(0xffffff,1.35);
 key.position.set(2.2,6,6.5);key.castShadow=true;
-key.shadow.mapSize.set(1024,1024);key.shadow.autoUpdate=false;
+key.shadow.mapSize.set(HEMAT?512:1024,HEMAT?512:1024);key.shadow.autoUpdate=false;
 Object.assign(key.shadow.camera,{left:-2,right:2,top:3.3,bottom:-.4,near:2,far:14});
 key.shadow.bias=-.00035;key.shadow.normalBias=.016;key.shadow.radius=6;
 scene.add(key);
@@ -88,7 +91,7 @@ const turbanTex=asTex(IMG.turban,{wrap:THREE.ClampToEdgeWrapping});
 
 // cape: the user's own back-view batik, framed with a gold hem and a V collar
 const capeCanvas=(()=>{
-  const W=2048,H=1536,cv=mkCanvas(W,H),c=cv.getContext('2d');
+  const W=2048,H=1536,CK=HEMAT?.5:1,cv=mkCanvas(W*CK,H*CK),c=cv.getContext('2d');c.scale(CK,CK);
   {const rg=c.createLinearGradient(0,0,0,H);rg.addColorStop(0,'#7e0d14');rg.addColorStop(.55,'#ab1520');rg.addColorStop(1,'#cf2a31');c.fillStyle=rg;c.fillRect(0,0,W,H);
   c.strokeStyle='rgba(255,205,90,.22)';c.lineWidth=7;
   for(let i=1;i<6;i++){c.beginPath();c.moveTo(W*i/6,230);c.lineTo(W*i/6,H-100);c.stroke()}
@@ -339,7 +342,7 @@ const torsoGeo=smoothLathe([[.02,TY0],[.13,-.175],[.24,-.12],[.345,-.02],[.395,.
 }
 let torsoMat;
 {
-  const W=4096,H=2048,cv=mkCanvas(W,H),c=cv.getContext('2d');
+  const W=4096,H=2048,TK=HEMAT?.5:1,cv=mkCanvas(W*TK,H*TK),c=cv.getContext('2d');c.scale(TK,TK);   // digambar di ruang 4096 lalu diskalakan
   const py=y=>H*(1-(y-TY0)/(TY1-TY0));
   {const rg=c.createLinearGradient(0,0,0,H);rg.addColorStop(0,'#d9f8ec');rg.addColorStop(.5,'#a9ead2');rg.addColorStop(1,'#6fcfb0');c.fillStyle=rg;c.fillRect(0,0,W,H)}
   const cxF=W/2,hx=(r,cx,cy,rad,fill,lw,stroke)=>{c.beginPath();for(let i=0;i<6;i++){const a=-Math.PI/2+i/6*TAU;c.lineTo(cx+Math.cos(a)*rad*r,cy+Math.sin(a)*rad*r*.93)}c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(lw){c.lineWidth=lw;c.strokeStyle=stroke;c.stroke()}};
@@ -1734,7 +1737,7 @@ function mendarat(){
 const BIDANG=3.9*220/160;
 function resize(){
   const w=gl.clientWidth||160,h=gl.clientHeight||160;
-  renderer.setPixelRatio(Math.min(3,Math.max(2,devicePixelRatio||1)));renderer.setSize(w,h,false);
+  renderer.setPixelRatio(HEMAT?Math.min(2,devicePixelRatio||1):Math.min(3,Math.max(2,devicePixelRatio||1)));renderer.setSize(w,h,false);
   camera.aspect=w/h;camera.updateProjectionMatrix();
   const d=BIDANG/(2*Math.tan(camera.fov*DEG/2)),ty=1.5;
   camera.position.set(0,ty+Math.sin(.07)*d,Math.cos(.07)*d);camera.lookAt(0,ty,0);camera.updateMatrixWorld();

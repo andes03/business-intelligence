@@ -976,3 +976,16 @@ td.strong { color: var(--ink); font-weight: 650; }
    mid-size screens and stack it on small ones, like the 8 + 4 rows. */
 @media (max-width: 1180px) { .bento > .span-4:has(+ .span-8) { grid-column: span 4; } }
 @media (max-width: 900px) { .bento > .span-4:has(+ .span-8) { grid-column: span 12; } }
+
+/* ------------------------------------------------------------------ touch devices (iPhone etc.) */
+/* Mobile Safari reloads the tab when it runs out of memory. The hover-only star
+   specks (~1,100 endlessly animated elements) and the blurred sticky header cost
+   the most while scrolling and add nothing on a touch screen, so they are dropped. */
+@media (hover: none), (pointer: coarse) {
+  .mb-stars { display: none; }
+  .topbar {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--canvas);
+  }
+}
